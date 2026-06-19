@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Message Sent - Wizard Tech Hub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="content-card text-center py-5 px-4">
+        <h1>Message Sent</h1>
+        <p class="lead">Thank you for reaching out. Your message has been sent successfully, and we will get back to you shortly.</p>
+        <a class="btn btn-primary mt-3" href="{% url 'core:home' %}">Return Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

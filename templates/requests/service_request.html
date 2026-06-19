@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Service Request - Wizard Tech Hub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="content-card">
+        <h1>Request a Service</h1>
+        <p class="lead">Tell us what you need and we’ll get back to you.</p>
+
+        {% if messages %}
+          <div class="mb-4">
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <div class="mb-3">
+            {{ form.service.label_tag }}
+            {{ form.service }}
+            {{ form.service.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.customer_name.label_tag }}
+            {{ form.customer_name }}
+            {{ form.customer_name.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.customer_email.label_tag }}
+            {{ form.customer_email }}
+            {{ form.customer_email.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.device_details.label_tag }}
+            {{ form.device_details }}
+            {{ form.device_details.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.issue_description.label_tag }}
+            {{ form.issue_description }}
+            {{ form.issue_description.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.attachment.label_tag }}
+            {{ form.attachment }}
+            {{ form.attachment.errors }}
+          </div>
+
+          <button class="btn btn-primary" type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

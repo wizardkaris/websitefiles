@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Portfolio | Wizard Tech Hub{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="mb-4">Portfolio</h1>
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">
+        <article class="content-card h-100">
+          <h2 class="h5">{{ project.title }}</h2>
+          <p class="text-secondary">{{ project.description|truncatechars:140 }}</p>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="alert alert-info">Add projects in admin.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

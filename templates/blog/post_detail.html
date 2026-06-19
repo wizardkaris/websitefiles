@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <article class="content-card">
+      <h1>{{ object.title }}</h1>
+      <p class="text-secondary">{{ object.body }}</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

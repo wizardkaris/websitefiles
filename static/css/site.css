@@ -1,0 +1,75 @@
+:root {
+  --surface: #0b1220;
+  --surface-2: #111a2d;
+  --accent: #47c1ff;
+  --accent-2: #7c5cff;
+  --text: #e7eefc;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(71, 193, 255, 0.12), transparent 35%), linear-gradient(180deg, #08111f 0%, #0c1528 100%);
+  color: var(--text);
+}
+
+.navbar-glass, .content-card, .hero-card {
+  background: rgba(14, 22, 38, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-section {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+}
+
+.content-card, .hero-card {
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+.bg-surface { background: rgba(255, 255, 255, 0.03); }
+.eyebrow { text-transform: uppercase; letter-spacing: .2em; color: var(--accent); font-size: .8rem; }
+.typing-text { font-size: clamp(1rem, 2vw, 1.3rem); color: #9ee2ff; min-height: 2rem; display: inline-block; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.stats-grid strong, .stats-grid span { display: block; }
+.stats-grid strong { font-size: 1.8rem; }
+.skill-pill { padding: .75rem 1rem; }
+.narrow-form { max-width: 720px; }
+
+/* Footer styles */
+.site-footer {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  color: rgba(231,238,252,0.85);
+}
+.site-footer a { color: rgba(231,238,252,0.9); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); text-decoration: underline; }
+.site-footer .list-unstyled li { margin: .25rem 0; }
+.site-footer .bi { font-size: 1.1rem; }
+
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-float .bi {
+  font-size: 1.5rem;
+}
+

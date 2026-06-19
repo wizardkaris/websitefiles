@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Wizard Tech Hub | Home{% endblock %}
+{% block content %}
+<section class="hero-section py-5">
+  <div class="container py-lg-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow">{{ home.hero_subtitle }}</span>
+        <h1 class="display-4 fw-bold mt-3">{{ home.hero_title }}</h1>
+        <p class="lead text-secondary">{{ home.hero_lead }}</p>
+        <div class="typing-wrap mt-4">
+          <span id="typing-text" class="typing-text"></span>
+        </div>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a class="btn btn-primary btn-lg" href="{{ home.cta_primary_url }}">{{ home.cta_primary_text }}</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ home.cta_secondary_url }}">{{ home.cta_secondary_text }}</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-card p-4 p-lg-5">
+          <div class="stats-grid">
+            <div><strong>50+</strong><span>Projects</span></div>
+            <div><strong>200+</strong><span>Repairs</span></div>
+            <div><strong>12</strong><span>Services</span></div>
+            <div><strong>24/7</strong><span>Support</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading mb-4">
+      <h2>Featured Projects</h2>
+    </div>
+    <div class="row g-4">
+      {% for project in latest_projects %}
+      <div class="col-md-4">
+        <article class="content-card h-100">
+          <h3 class="h5">{{ project.title }}</h3>
+          <p class="text-secondary">{{ project.description|truncatechars:130 }}</p>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="alert alert-info">Add featured projects in Django admin to populate this section.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-surface">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h2>Skills</h2>
+        <p class="text-secondary">Development, repair, administration, and support.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="d-flex flex-wrap gap-2">
+          {% for skill in skills %}
+            <span class="badge rounded-pill text-bg-dark skill-pill">{{ skill.name }}</span>
+          {% empty %}
+            <span class="text-secondary">Create skills in admin.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4">Latest Posts</h2>
+    <div class="row g-4">
+      {% for post in latest_posts %}
+      <div class="col-md-4">
+        <article class="content-card h-100">
+          <small class="text-uppercase text-secondary">{{ post.category }}</small>
+          <h3 class="h5 mt-2">{{ post.title }}</h3>
+          <p class="text-secondary">{{ post.excerpt|default:post.body|truncatechars:110 }}</p>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="alert alert-info">Create published blog posts in admin to populate this section.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="mb-4">Services</h1>
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4">
+        <article class="content-card h-100">
+          <h2 class="h5">{{ service.name }}</h2>
+          <p class="text-primary fw-semibold">${{ service.price }}</p>
+          <p class="text-secondary">{{ service.description|truncatechars:120 }}</p>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="alert alert-info">Add services in admin.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

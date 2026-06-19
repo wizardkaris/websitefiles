@@ -1,0 +1,86 @@
+version: '3.9'
+
+services:
+  # Django application
+  web:
+    build: .
+    container_name: wizad-web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/wizad
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - wizad-network
+
+  # PostgreSQL database
+  db:
+    image: postgres:15-alpine
+    container_name: wizad-db
+    environment:
+      - POSTGRES_DB=wizad
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - wizad-network
+
+  # Redis cache & message broker
+  redis:
+    image: redis:7-alpine
+    container_name: wizad-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - wizad-network
+
+  # Celery worker (optional)
+  celery:
+    build: .
+    container_name: wizad-celery
+    command: celery -A config worker -l info
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/wizad
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - wizad-network
+
+  # Celery beat scheduler (optional)
+  celery-beat:
+    build: .
+    container_name: wizad-beat
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/wizad
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - wizad-network
+
+volumes:
+  postgres_data:
+
+networks:
+  wizad-network:
+    driver: bridge

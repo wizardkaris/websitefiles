@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}About | Wizard Tech Hub{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    {% if about %}
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h1>{{ about.title }}</h1>
+          {% if about.subtitle %}
+            <p class="lead text-secondary">{{ about.subtitle }}</p>
+          {% endif %}
+          <div class="content-card">
+            {{ about.content|safe }}
+          </div>
+          <div class="mt-4">
+            {% if about.cv_file %}
+              <a href="{{ about.cv_file.url }}" class="btn btn-outline-primary me-2" download>Download CV</a>
+            {% endif %}
+            {% if about.learn_more_url %}
+              <a href="{{ about.learn_more_url }}" class="btn btn-primary">Learn More</a>
+            {% endif %}
+          </div>
+        </div>
+        {% if about.profile_image %}
+          <div class="col-lg-6">
+            <img src="{{ about.profile_image.url }}" class="img-fluid rounded" alt="Profile image">
+          </div>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h1>About Me</h1>
+          <p class="lead text-secondary">Software developer, tech enthusiast, computer repair technician, and system administrator.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="content-card">
+            <p>Add biography, experience, certifications, profile photo, and downloadable CV through the admin interface.</p>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

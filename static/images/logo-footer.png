@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Wizard Tech Hub</title>
+  <rect rx="6" width="160" height="40" fill="#0b1220" />
+  <g transform="translate(10,6)">
+    <circle cx="14" cy="14" r="10" fill="#47c1ff" />
+    <path d="M8 18c3-6 12-6 15 0" stroke="#0b1220" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="36" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#e7eefc">Wizard</text>
+    <text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9ee2ff">Tech Hub</text>
+  </g>
+</svg>
